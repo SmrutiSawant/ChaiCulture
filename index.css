@@ -1,0 +1,938 @@
+:root {
+    --gold: #D4AF37;
+    --rich-gold: #C5A028;
+    --deep-brown: #3E2723;
+    --warm-brown: #5D4037;
+    --cream: #FFF8E7;
+    --light-cream: #FFFBF0;
+    --accent-orange: #D84315;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: linear-gradient(135deg, var(--deep-brown) 0%, var(--warm-brown) 50%, #4A2C2A 100%);
+    color: var(--cream);
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Decorative background pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Decorative teacup and kettle background elements */
+.bg-teacup-left {
+    position: fixed;
+    opacity: 0.06;
+    z-index: 0;
+    pointer-events: none;
+    top: 15%;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.bg-teacup-right {
+    position: fixed;
+    opacity: 0.25;
+    z-index: 0;
+    pointer-events: none;
+    bottom: 5%;
+    right: -60px;
+    width: 550px;
+    height: 550px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+/* Royal decorative patterns */
+.royal-pattern-left, .royal-pattern-right {
+    position: fixed;
+    opacity: 0.08;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.royal-pattern-left {
+    top: 40%;
+    left: 20px;
+    width: 150px;
+    height: 200px;
+    animation: fadeInOut 6s ease-in-out infinite;
+}
+
+.royal-pattern-right {
+    top: 50%;
+    right: 20px;
+    width: 150px;
+    height: 200px;
+    animation: fadeInOut 7s ease-in-out infinite 1s;
+}
+
+.decorative-mandala {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    opacity: 0.03;
+    z-index: 0;
+    pointer-events: none;
+    animation: rotate 60s linear infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0.05;
+    }
+    50% {
+        opacity: 0.12;
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Ornamental borders */
+.ornament-top, .ornament-bottom {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--gold) 10%, 
+        var(--rich-gold) 50%, 
+        var(--gold) 90%, 
+        transparent 100%);
+    z-index: 100;
+}
+
+.ornament-top {
+    top: 0;
+    box-shadow: 0 2px 20px rgba(212, 175, 55, 0.5);
+}
+
+.ornament-bottom {
+    bottom: 0;
+    box-shadow: 0 -2px 20px rgba(212, 175, 55, 0.5);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header/Logo Section */
+header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    animation: fadeInDown 1s ease-out;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.logo-container {
+    display: inline-block;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    filter: drop-shadow(0 5px 20px rgba(212, 175, 55, 0.4));
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 4.5rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--gold) 0%, #F4E5C3 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+    position: relative;
+    display: inline-block;
+}
+
+.logo::before, .logo::after {
+    content: '◆';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.logo::before {
+    left: -50px;
+}
+
+.logo::after {
+    right: -50px;
+}
+
+.tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--light-cream);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* Main Content */
+main {
+    text-align: center;
+    padding: 0;
+}
+
+.royal-frame {
+    padding: 80px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    animation: fadeInUp 1s ease-out 0.3s both;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.corner-ornament {
+    display: none;
+}
+
+.brand-description {
+    font-size: 1.5rem;
+    line-height: 2.2;
+    color: var(--light-cream);
+    margin-bottom: 0px;
+    font-weight: 400;
+    letter-spacing: 0.8px;
+    padding: 50px;
+    padding: 0px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.brand-description::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background: url('data:image/svg+xml,<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M80 40C80 40 70 30 60 30C50 30 40 35 40 50L40 70" stroke="%23D4AF37" stroke-width="3" stroke-linecap="round" opacity="0.3"/><ellipse cx="100" cy="70" rx="45" ry="15" fill="rgba(212, 175, 55, 0.15)" stroke="%23D4AF37" stroke-width="3"/><path d="M55 70 L55 120 Q55 140 75 145 L125 145 Q145 140 145 120 L145 70" stroke="%23D4AF37" stroke-width="3.5" fill="rgba(212, 175, 55, 0.1)"/><circle cx="80" cy="100" r="4" fill="%23D4AF37" opacity="0.4"/><circle cx="110" cy="95" r="3" fill="%23D4AF37" opacity="0.35"/><circle cx="95" cy="110" r="3.5" fill="%23D4AF37" opacity="0.4"/><path d="M145 85 L155 85 Q165 85 165 95 L165 105 Q165 115 155 115 L145 115" stroke="%23D4AF37" stroke-width="3" stroke-linecap="round" opacity="0.4"/><path d="M100 35 Q90 25 85 25 Q75 25 70 30" stroke="%23D4AF37" stroke-width="2.5" stroke-linecap="round" opacity="0.35"/><path d="M120 145 L125 155 Q125 160 130 162 L150 162 Q155 160 155 155 L155 150" stroke="%23D4AF37" stroke-width="3" stroke-linecap="round" opacity="0.3"/><circle cx="135" cy="175" r="3" fill="%23D4AF37" opacity="0.25"><animate attributeName="cy" values="175;185;175" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.25;0.1;0.25" dur="2s" repeatCount="indefinite"/></circle><circle cx="145" cy="170" r="2.5" fill="%23D4AF37" opacity="0.2"><animate attributeName="cy" values="170;182;170" dur="2.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.05;0.2" dur="2.3s" repeatCount="indefinite"/></circle><circle cx="155" cy="172" r="2" fill="%23D4AF37" opacity="0.22"><animate attributeName="cy" values="172;184;172" dur="2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.22;0.08;0.22" dur="2.1s" repeatCount="indefinite"/></circle><path d="M125 155 Q135 165 145 170 Q155 175 165 175" stroke="%23D4AF37" stroke-width="2.5" stroke-linecap="round" opacity="0.25" fill="none"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.12;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.brand-description.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.brand-description strong {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Royal Divider with Tea Leaves */
+.royal-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 40px 0;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.royal-divider.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.divider-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.5;
+}
+
+.divider-ornament {
+    width: 60px;
+    height: 60px;
+    filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.3));
+}
+
+/* Features Section */
+.features-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    margin-bottom: 50px;
+    margin-top: 50px;
+
+    
+}
+
+.feature-item {
+    background: linear-gradient(135deg, rgba(255, 248, 231, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 2px solid rgba(212, 175, 55, 0.2);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--rich-gold), var(--gold));
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.feature-item:hover::before {
+    opacity: 1;
+}
+
+.feature-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.feature-item:hover {
+    background: linear-gradient(135deg, rgba(255, 248, 231, 0.15) 0%, rgba(212, 175, 55, 0.1) 100%);
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.25);
+}
+
+.feature-icon {
+    margin-bottom: 25px;
+    display: inline-block;
+    padding: 15px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 50%;
+    transition: all 0.4s ease;
+}
+
+.feature-item:hover .feature-icon {
+    background: rgba(212, 175, 55, 0.2);
+    transform: scale(1.1) rotate(5deg);
+}
+
+.feature-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    margin-bottom: 18px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.feature-item p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--light-cream);
+    opacity: 0.95;
+    font-weight: 300;
+}
+
+/* Launching Soon Badge */
+.launching-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--rich-gold) 100%);
+    color: var(--deep-brown);
+    padding: 20px 50px;
+    border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+    position: relative;
+    overflow: hidden;
+    animation: glow 2s ease-in-out infinite;
+    margin-top: 30px;
+}
+
+.launching-badge::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    animation: shimmer 3s infinite;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: bounce 2s ease-in-out infinite;
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+header .scroll-indicator {
+    display: flex;
+}
+
+header .scroll-indicator.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+main .scroll-indicator {
+    display: none;
+}
+
+.scroll-indicator span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.scroll-arrow {
+    width: 24px;
+    height: 24px;
+    border-left: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(-45deg);
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        transform: translateX(-50%) translateY(10px);
+    }
+}
+
+/* Contact Section - Email Signup + Social */
+.contact-section {
+    /*min-height: 100vh;*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.contact-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Email Signup */
+.email-signup {
+    margin-bottom: 60px;
+    max-width: 600px;
+    width: 100%;
+}
+
+.email-signup h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.email-form {
+    display: flex;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.email-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 18px 25px;
+    border: 2px solid var(--gold);
+    border-radius: 50px;
+    background: rgba(255, 248, 231, 0.1);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.email-input::placeholder {
+    color: rgba(255, 248, 231, 0.5);
+}
+
+.email-input:focus {
+    outline: none;
+    background: rgba(255, 248, 231, 0.15);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+    border-color: var(--rich-gold);
+}
+
+.email-button {
+    padding: 18px 40px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--rich-gold) 100%);
+    color: var(--deep-brown);
+    border: none;
+    border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+}
+
+.email-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+}
+
+.email-button:active {
+    transform: translateY(0);
+}
+
+/* Social Icons */
+.social-section {
+    padding-top: 40px;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+    max-width: 600px;
+    width: 100%;
+}
+
+.social-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 25px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 55px;
+    height: 55px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.social-icon:hover {
+    background: var(--gold);
+    color: var(--deep-brown);
+    transform: translateY(-5px) rotate(5deg);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 1rem;
+    color: rgba(255, 248, 231, 0.6);
+    letter-spacing: 1px;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateY(-50%) scale(1.1);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+    }
+    50% {
+        box-shadow: 0 10px 60px rgba(212, 175, 55, 0.6);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        transform: rotate(45deg) translateX(-100%);
+    }
+    100% {
+        transform: rotate(45deg) translateX(100%);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(5deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header {
+        padding: 50px 20px 40px;
+        min-height: 100vh;
+    }
+
+    .logo {
+        font-size: 3rem;
+    }
+
+    .logo-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .bg-teacup-right {
+        opacity: 0.08;
+    }
+
+    .bg-teacup-left {
+        width: 300px;
+        height: 300px;
+        left: -120px;
+    }
+
+    .bg-teacup-right {
+        width: 320px;
+        height: 320px;
+        right: -120px;
+    }
+
+    .royal-pattern-left,
+    .royal-pattern-right {
+        opacity: 0.05;
+        width: 100px;
+        height: 130px;
+    }
+
+    .decorative-mandala {
+        width: 400px;
+        height: 400px;
+        opacity: 0.02;
+    }
+
+    .logo::before, .logo::after {
+        font-size: 1rem;
+    }
+
+    .logo::before {
+        left: -30px;
+    }
+
+    .logo::after {
+        right: -30px;
+    }
+
+    .tagline {
+        font-size: 1.3rem;
+    }
+
+    .royal-frame {
+        padding: 40px 25px;
+        min-height: 100vh;
+        max-width: 100%;
+    }
+
+    .brand-description {
+        font-size: 1.3rem;
+        padding: 40px 30px;
+        margin-bottom: 0px;
+        padding-bottom: 0px
+    }
+
+    .features-section {
+        gap: 30px;
+    }
+
+    .feature-item {
+        padding: 35px 25px;
+    }
+
+    .launching-badge {
+        font-size: 1.5rem;
+        padding: 15px 35px;
+        margin-top: 25px;
+    }
+
+    .features-section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .feature-item {
+        padding: 25px 20px;
+    }
+
+    .feature-item h3 {
+        font-size: 1.2rem;
+    }
+
+    .feature-item p {
+        font-size: 1rem;
+    }
+
+    .email-form {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .email-input {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .email-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 30px 20px 30px;
+        min-height: 100vh;
+    }
+
+    .logo-icon {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 15px;
+    }
+
+    .logo {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+
+    .logo::before, .logo::after {
+        display: none;
+    }
+
+    .tagline {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+
+    .brand-description {
+        font-size: 1.2rem;
+        line-height: 1.9;
+        padding: 30px 20px;
+        margin-bottom: 50px;
+    }
+
+    .features-section {
+        gap: 25px;
+    }
+
+    .feature-item {
+        padding: 30px 20px;
+    }
+
+    .feature-item h3 {
+        font-size: 1.3rem;
+    }
+
+    .feature-item p {
+        font-size: 1.05rem;
+    }
+
+    .launching-badge {
+        font-size: 1.3rem;
+        padding: 12px 30px;
+        letter-spacing: 2px;
+        margin-top: 20px;
+    }
+
+    .scroll-indicator {
+        bottom: 20px;
+    }
+
+    .scroll-indicator span {
+        font-size: 0.8rem;
+    }
+
+    .scroll-arrow {
+        width: 20px;
+        height: 20px;
+    }
+
+    .features-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .feature-item {
+        padding: 30px 20px;
+    }
+
+    .feature-icon {
+        padding: 12px;
+    }
+
+    .feature-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .feature-item h3 {
+        font-size: 1.3rem;
+    }
+
+    .feature-item p {
+        font-size: 1.05rem;
+    }
+
+    .royal-pattern-left,
+    .royal-pattern-right {
+        display: none;
+    }
+
+    .decorative-mandala {
+        width: 300px;
+        height: 300px;
+        opacity: 0.015;
+    }
+
+    .contact-section {
+        min-height: 80vh;
+        padding: 40px 20px;
+    }
+
+    .email-signup {
+        margin-bottom: 40px;
+    }
+}
